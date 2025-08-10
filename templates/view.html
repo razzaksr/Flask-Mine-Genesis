@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+{%block title%}Viewing All {%endblock%}
+{%block frames%}
+    <table class="table text-center table-bordered table-responsive text-nowrap">
+        <thead>
+            <tr><th>Product</th><th>Is Available</th><th>Price</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for pro in data %}
+                <tr>
+                    <td>{{pro['pro-name'] | upper}}</td>
+                    <td>{{pro['pro-available'] | lower}}</td>
+                    <td>{{pro['pro-price']|round(2)}}</td>
+                    <td>
+                       <a href="/edit/{{pro['pro-name']}}" class="btn btn-warning">Edit</a>
+                       <a href="/delete/{{pro['pro-name']}}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+{%endblock%}

@@ -1,0 +1,11 @@
+{% macro input_field(name, label, type='text', value='',readonly=False) %}
+    <label for="{{ name }}">{{ label }}</label>
+    {%if readonly%}
+        <input type="{{ type }}" name="{{ name }}" id="{{ name }}" value="{{ value }}" class="form-control" readonly>
+    {%else%}
+        <input type="{{ type }}" name="{{ name }}" id="{{ name }}" value="{{ value }}" class="form-control">
+    {%endif%}
+{% endmacro %}
+{%macro submission(value)%}
+    <input type="submit" value="{{value}}" class="btn btn-outline-primary">
+{%endmacro%}

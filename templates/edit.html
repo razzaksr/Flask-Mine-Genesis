@@ -1,0 +1,11 @@
+{%extends 'base.html'%}
+{%from "components.html" import input_field, submission %}
+{%block title%}Viewing All {%endblock%}
+{%block frames%}
+    <form action="/edit/{{found['pro-name']}}" method="post">
+        {{input_field('pro-name','Product Name',value=found['pro-name'], readonly=True)}}
+        {{input_field('pro-available','Product Is Available',value=found['pro-available'])}}
+        {{input_field('pro-price','Product Price',value=found['pro-price'])}}
+        {{submission('update')}}
+    </form>
+{%endblock%}

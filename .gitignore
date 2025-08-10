@@ -1,0 +1,4 @@
+.vscode
+hack
+__pycache__
+.env
