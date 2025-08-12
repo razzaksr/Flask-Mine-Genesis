@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Account</title>
+    <style>
+        span{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Know Your Customer</h1>
+    <form method="post" novalidate>
+        {{form.hidden_tag()}}
+        <div>
+            <p>{{form.fullName.label}}</p>
+            <p>{{form.fullName(size=32)}}</p>
+            {% for error in form.fullName.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.email.label}}</p>
+            <p>{{form.email(size=32)}}</p>
+            {% for error in form.email.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.aadhaar.label}}</p>
+            <p>{{form.aadhaar(size=32)}}</p>
+            {% for error in form.aadhaar.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.pan.label}}</p>
+            <p>{{form.pan(size=32)}}</p>
+            {% for error in form.pan.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.passcode.label}}</p>
+            <p>{{form.passcode(size=32)}}</p>
+            {% for error in form.passcode.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.confirmPasscode.label}}</p>
+            <p>{{form.confirmPasscode(size=32)}}</p>
+            {% for error in form.confirmPasscode.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.accountType.label}}</p>
+            <p>{{form.accountType(size=32)}}</p>
+            {% for error in form.accountType.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.branch.label}}</p>
+            <p>{{form.branch()}}</p>
+            {% for error in form.branch.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        <div>
+            <p>{{form.terms()}} {{form.terms.label}}</p>
+            {% for error in form.terms.errors %}
+                <span>{{error}}</span>
+            {%endfor%}
+        </div>
+        {{form.open()}}
+    </form>
+</body>
+</html>

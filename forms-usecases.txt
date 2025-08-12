@@ -1,0 +1,111 @@
+class BankAccountForm(FlaskForm):
+    full_name = StringField('Full Name', validators=[DataRequired()])
+    email = StringField('Email', validators=[DataRequired(), Email()])
+    password = PasswordField('Set Password', validators=[DataRequired()])
+    account_type = RadioField('Account Type', choices=[
+        ('savings', 'Savings'),
+        ('current', 'Current'),
+        ('fixed', 'Fixed Deposit')
+    ], validators=[DataRequired()])
+    branch = SelectField('Preferred Branch', choices=[
+        ('001', 'Main Branch'),
+        ('002', 'City Center'),
+        ('003', 'Suburban Branch')
+    ])
+    agree_terms = BooleanField('I agree to the bank’s terms and conditions', validators=[DataRequired()])
+
+
+class PatientForm(FlaskForm):
+    name = StringField('Patient Name', validators=[DataRequired()])
+    age = StringField('Age', validators=[DataRequired(), Regexp(r'^\d+$')])
+    gender = RadioField('Gender', choices=[('M', 'Male'), ('F', 'Female'), ('O', 'Other')])
+    symptoms = SelectMultipleField('Symptoms', choices=[
+        ('fever', 'Fever'),
+        ('cough', 'Cough'),
+        ('fatigue', 'Fatigue'),
+        ('pain', 'Pain')
+    ])
+    insurance = BooleanField('Do you have health insurance?')
+    emergency_contact = StringField('Emergency Contact Number', validators=[
+        DataRequired(), Regexp(r'^\d{10}$', message="Enter a valid 10-digit number.")
+    ])
+
+
+class ShipmentForm(FlaskForm):
+    sender_name = StringField('Sender Name', validators=[DataRequired()])
+    receiver_name = StringField('Receiver Name', validators=[DataRequired()])
+    password = PasswordField('Secure Access Code', validators=[DataRequired()])
+    shipment_type = SelectField('Shipment Type', choices=[
+        ('standard', 'Standard'),
+        ('express', 'Express'),
+        ('freight', 'Freight')
+    ])
+    fragile = BooleanField('Contains Fragile Items')
+    delivery_option = RadioField('Delivery Option', choices=[
+        ('door', 'Door Delivery'),
+        ('pickup', 'Pickup from Hub')
+    ])
+
+
+class LoanApplicationForm(FlaskForm):
+    applicant_name = StringField('Applicant Name', validators=[DataRequired()])
+    email = StringField('Email', validators=[DataRequired(), Email()])
+    loan_type = SelectField('Loan Type', choices=[
+        ('home', 'Home Loan'),
+        ('personal', 'Personal Loan'),
+        ('auto', 'Auto Loan'),
+        ('education', 'Education Loan')
+    ])
+    amount = StringField('Loan Amount (INR)', validators=[
+        DataRequired(), Regexp(r'^\d+$', message="Enter a valid amount.")
+    ])
+    tenure = SelectField('Tenure (Years)', choices=[
+        ('1', '1 Year'),
+        ('3', '3 Years'),
+        ('5', '5 Years'),
+        ('10', '10 Years')
+    ])
+    income_proof = BooleanField('I have uploaded income proof')
+    consent = BooleanField('I authorize the bank to verify my documents', validators=[DataRequired()])
+
+
+class AppointmentForm(FlaskForm):
+    patient_name = StringField('Patient Name', validators=[DataRequired()])
+    contact = StringField('Contact Number', validators=[
+        DataRequired(), Regexp(r'^\d{10}$', message="Enter a valid 10-digit number.")
+    ])
+    department = SelectField('Department', choices=[
+        ('cardiology', 'Cardiology'),
+        ('dermatology', 'Dermatology'),
+        ('orthopedics', 'Orthopedics'),
+        ('pediatrics', 'Pediatrics')
+    ])
+    preferred_date = StringField('Preferred Date (YYYY-MM-DD)', validators=[
+        DataRequired(), Regexp(r'^\d{4}-\d{2}-\d{2}$', message="Use format YYYY-MM-DD.")
+    ])
+    time_slot = RadioField('Time Slot', choices=[
+        ('morning', 'Morning'),
+        ('afternoon', 'Afternoon'),
+        ('evening', 'Evening')
+    ])
+    first_visit = BooleanField('Is this your first visit?')
+
+
+class DriverForm(FlaskForm):
+    full_name = StringField('Full Name', validators=[DataRequired()])
+    license_number = StringField('License Number', validators=[
+        DataRequired(), Regexp(r'^[A-Z0-9]{8,15}$', message="Enter a valid license number.")
+    ])
+    password = PasswordField('Create Password', validators=[DataRequired()])
+    vehicle_type = SelectField('Vehicle Type', choices=[
+        ('bike', 'Bike'),
+        ('van', 'Van'),
+        ('truck', 'Truck'),
+        ('container', 'Container')
+    ])
+    availability = RadioField('Availability', choices=[
+        ('full_time', 'Full-Time'),
+        ('part_time', 'Part-Time')
+    ])
+    agree_terms = BooleanField('I agree to the logistics company’s terms', validators=[DataRequired()])
+
